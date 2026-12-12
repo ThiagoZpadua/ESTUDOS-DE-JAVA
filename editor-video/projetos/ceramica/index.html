@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --terracota: #c4501f;
+        --creme: #fff4e6;
+        --tinta: #2b1a12;
+        --sol: #f6b93b;
+        --font: "Poppins";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--font); }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #textos { position: absolute; inset: 0; }
+      .t { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+
+      /* gancho */
+      #hook { top: 330px; gap: 14px; }
+      #hook .l1 { color: var(--creme); background: rgba(43,26,18,.78); padding: 2px 36px 10px; border-radius: 30px; font-size: 84px; font-weight: 800; letter-spacing: -0.02em; }
+      #hook .l2 { background: var(--terracota); color: var(--creme); font-size: 86px; font-weight: 800; letter-spacing: -0.02em; padding: 4px 36px 12px; border-radius: 36px; transform-origin: center; }
+
+      /* pílula simples */
+      .pill { background: var(--creme); color: var(--tinta); font-size: 68px; font-weight: 700; padding: 18px 48px 24px; border-radius: 999px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+      #lugar, #amigas { top: 360px; }
+
+      /* passos */
+      .passo { top: 330px; }
+      .passo .card { display: flex; align-items: center; gap: 28px; background: var(--creme); padding: 18px 52px 18px 18px; border-radius: 999px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+      .passo .num { width: 112px; height: 112px; border-radius: 50%; background: var(--terracota); color: var(--creme); font-size: 64px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+      .passo .txt { color: var(--tinta); font-size: 66px; font-weight: 700; letter-spacing: -0.01em; }
+
+      /* resultado e final */
+      #result { top: 330px; }
+      #result .pill { background: var(--terracota); color: var(--creme); font-size: 84px; font-weight: 800; }
+      #final { top: 380px; gap: 26px; }
+      #final .grande { color: var(--creme); font-size: 100px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-align: center; background: rgba(43,26,18,.78); padding: 14px 48px 26px; border-radius: 40px; }
+      #final .grande span { color: var(--sol); }
+      #final .cta { background: var(--terracota); color: var(--creme); font-size: 56px; font-weight: 700; padding: 16px 44px 22px; border-radius: 999px; }
+
+      /* barra de progresso */
+      #barra { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; background: var(--terracota); transform-origin: left center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.4" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/base.mp4" muted playsinline data-start="0" data-duration="39.4" data-track-index="0"></video>
+
+      <div id="textos" class="clip" data-start="0" data-duration="39.4" data-track-index="1" data-track-kind="graphics">
+        <div id="barra"></div>
+        <div id="hook" class="t"><div class="l1">Pintei minha</div><div class="l2">própria caneca</div></div>
+        <div id="lugar" class="t"><div class="pill">olha esse lugar</div></div>
+        <div id="s1" class="t passo"><div class="card"><div class="num">1</div><div class="txt">Escolhe a peça</div></div></div>
+        <div id="s2" class="t passo"><div class="card"><div class="num">2</div><div class="txt">Busca inspiração</div></div></div>
+        <div id="s3" class="t passo"><div class="card"><div class="num">3</div><div class="txt">Prepara a peça</div></div></div>
+        <div id="s4" class="t passo"><div class="card"><div class="num">4</div><div class="txt">Pinta do seu jeito</div></div></div>
+        <div id="amigas" class="t"><div class="pill">com companhia boa</div></div>
+        <div id="result" class="t"><div class="pill">O resultado:</div></div>
+        <div id="final" class="t"><div class="grande">Ficou a<br /><span>minha cara</span></div><div class="cta">Salva pra ir também</div></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 39.4;
+
+      // barra de progresso ao longo do vídeo
+      tl.fromTo("#barra", { scaleX: 0 }, { scaleX: 1, duration: DUR - 0.05, ease: "none" }, 0);
+
+      // entra com pulo, sai subindo
+      function mostra(sel, ini, fim) {
+        tl.fromTo(sel, { opacity: 0, y: 50, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, ini);
+        tl.to(sel, { opacity: 0, y: -30, duration: 0.28, ease: "power2.in" }, fim - 0.3);
+      }
+
+      // gancho: duas linhas em sequência + pulso na pílula
+      tl.fromTo("#hook", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.15);
+      tl.fromTo("#hook .l1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+      tl.fromTo("#hook .l2", { opacity: 0, scale: 0.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(2.2)" }, 0.45);
+      tl.to("#hook .l2", { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.4);
+      tl.to("#hook", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 5.25);
+
+      mostra("#lugar", 5.9, 11.85);
+      mostra("#s1", 12.1, 17.5);
+      mostra("#s2", 17.7, 20.15);
+      mostra("#s3", 20.3, 22.35);
+      mostra("#s4", 22.5, 28.5);
+      mostra("#amigas", 28.75, 30.95);
+      mostra("#result", 31.1, 34.95);
+
+      // final
+      tl.fromTo("#final", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 35.15);
+      tl.fromTo("#final .grande", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 35.15);
+      tl.fromTo("#final .cta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 35.9);
+      tl.to("#final .cta", { scale: 1.07, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 37.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

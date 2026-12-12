@@ -1,0 +1,15 @@
+# arquivo inicio duracao velocidade
+faixada     0.3  2.4 1
+Faixada_2   0.8  3.2 1
+Ambiente_1  0.3  2.2 1
+Ambiente_3  0.3  2.2 1
+Ambiente_2  2.5  2.0 1
+Pecas_1     0.5  3.0 1
+Pecas_2     0.8  2.6 1
+Pecas_3     1.0  2.6 1
+Pecas_6     0.3  2.2 1
+Friends_2   8.0  6.0 2
+Pecas_7     1.0  3.2 1
+friends     0.0  2.4 1
+Pecas_8     0.0  6.0 1.5
+Pecas_8    12.5  4.4 1

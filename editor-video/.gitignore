@@ -5,3 +5,5 @@ ferramentas/
 node_modules/
 renders/
 .hyperframes/
+tmp/
+*.wav
