@@ -1,0 +1,7 @@
+brutos/
+ferramentas/
+*.mp4
+*.bin
+node_modules/
+renders/
+.hyperframes/
