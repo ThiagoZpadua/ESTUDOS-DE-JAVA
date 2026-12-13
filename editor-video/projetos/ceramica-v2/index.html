@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-700.woff2") format("woff2"); font-weight: 700; }
+      :root { --terracota: #c4501f; --creme: #fff4e6; --tinta: #2b1a12; --sol: #f6b93b; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Poppins"; }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* papel pontilhado */
+      .papel { position: absolute; inset: 0; background-color: var(--creme);
+        background-image: radial-gradient(circle, rgba(196,80,31,.38) 3px, transparent 3.5px); background-size: 54px 54px; }
+      .cartao { position: absolute; object-fit: cover; border: 14px solid #fff; border-radius: 34px; box-shadow: 0 24px 60px rgba(43,26,18,.35); }
+      #cartao1 { left: 90px; top: 400px; width: 430px; height: 765px; transform: rotate(-3deg); }
+      #cartao2 { left: 330px; top: 530px; width: 420px; height: 668px; transform: rotate(2.5deg); }
+      .mao { position: absolute; font-family: "Caveat"; font-weight: 700; color: var(--tinta); }
+      #p1titulo { left: 0; right: 0; top: 270px; text-align: center; font-size: 110px; color: var(--terracota); }
+      .item { right: 90px; font-size: 96px; transform: rotate(-4deg); }
+      .item::before { content: "✓ "; color: var(--terracota); }
+      #i1 { top: 600px; } #i2 { top: 780px; } #i3 { top: 960px; }
+      #p2titulo { left: 0; right: 0; top: 310px; text-align: center; font-size: 104px; line-height: .95; }
+      #p2titulo span { color: var(--terracota); display: block; font-size: 130px; }
+
+      /* títulos manuscritos */
+      #textos { position: absolute; inset: 0; }
+      .tit { position: absolute; left: 100px; right: 100px; top: 520px; display: flex; flex-direction: column; align-items: center;
+        font-family: "Caveat"; font-weight: 700; color: var(--creme); text-align: center; opacity: 0;
+        text-shadow: 0 4px 18px rgba(43,26,18,.75), 0 0 2px rgba(43,26,18,.9); }
+      .tit b { font-size: 172px; line-height: .9; letter-spacing: -0.01em; }
+      .tit small { font-size: 92px; line-height: 1; color: var(--sol); }
+      .tit.arco b { font-size: 180px; }
+
+      /* legenda palavra por palavra */
+      #legendas { position: absolute; inset: 0; }
+      .leg { position: absolute; left: 120px; right: 120px; top: 1235px; text-align: center; -webkit-text-stroke: 10px rgba(43,26,18,.6); paint-order: stroke fill; opacity: 0;
+        font-family: "Poppins"; font-weight: 600; font-size: 50px; line-height: 1.25; color: var(--creme);
+        text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); }
+
+      /* final */
+      #final { position: absolute; left: 0; right: 0; top: 470px; display: flex; flex-direction: column; align-items: center; gap: 30px; opacity: 0; }
+      #final .amei { font-family: "Caveat"; font-weight: 700; font-size: 220px; line-height: .9; color: var(--creme); background: rgba(43,26,18,.72); padding: 10px 60px 30px; border-radius: 48px; }
+      #final .cta { background: var(--terracota); color: var(--creme); font-size: 54px; font-weight: 700; padding: 16px 44px 22px; border-radius: 999px; }
+
+      .faixa { position: absolute; left: 80px; right: 80px; top: 1218px; height: 108px; border-radius: 30px; background: var(--tinta); }
+      #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 30% 40%, rgba(246,185,59,.95), rgba(196,80,31,.9) 55%, rgba(120,40,10,.85)); mix-blend-mode: screen; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.4" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/base.mp4" muted playsinline data-start="0" data-duration="60.4" data-track-index="0"></video>
+
+      <div id="papel1" class="papel clip" data-start="18.4" data-duration="4" data-track-index="1" data-track-kind="graphics">
+        <div id="p1titulo" class="mao">escolhe a peça</div>
+        <div id="i1" class="mao item">caneca</div>
+        <div id="i2" class="mao item">boleira</div>
+        <div id="i3" class="mao item">pratos</div>
+        <div class="faixa"></div>
+      </div>
+      <video id="cartao1" class="cartao clip" src="assets/cartao_pecas.mp4" muted playsinline data-start="18.4" data-duration="4" data-track-index="2"></video>
+
+      <div id="papel2" class="papel clip" data-start="29.1" data-duration="4.1" data-track-index="1" data-track-kind="graphics">
+        <div id="p2titulo" class="mao">caderno de<span>inspiração</span></div>
+        <div class="faixa"></div>
+      </div>
+      <video id="cartao2" class="cartao clip" src="assets/cartao_inspira.mp4" muted playsinline data-start="29.1" data-duration="4.1" data-track-index="2"></video>
+
+      <div id="textos" class="clip" data-start="0" data-duration="60.4" data-track-index="3" data-track-kind="graphics">
+        <div id="t1" class="tit "><small>suas próprias</small><b>cerâmicas</b></div>
+        <div id="t2" class="tit "><b>Casa da Onça</b><small>bauru</small></div>
+        <div id="t3" class="tit arco"><b>encantada</b></div>
+        <div id="t4" class="tit "><small>super</small><b>aconchegante</b></div>
+        <div id="t6" class="tit "><b>passo a passo</b></div>
+        <div id="t8" class="tit arco"><b>rabisco</b><small>com lápis</small></div>
+        <div id="t9" class="tit "><small>boa</small><b>companhia</b></div>
+        <div id="t10" class="tit "><b>resultado</b></div>
+        <div id="t11" class="tit "><b>15 dias</b><small>depois da queima</small></div>
+        <div id="final"><div class="amei">amei!</div><div class="cta">salva pra ir também</div></div>
+      </div>
+
+      <div id="legendas" class="clip" data-start="0" data-duration="60.4" data-track-index="4" data-track-kind="captions">
+        <div class="leg" id="l0"><span class="w" id="l0w0">um</span> <span class="w" id="l0w1">lugar</span> <span class="w" id="l0w2">onde</span> <span class="w" id="l0w3">você</span></div>
+        <div class="leg" id="l1"><span class="w" id="l1w0">pinta</span> <span class="w" id="l1w1">suas</span> <span class="w" id="l1w2">próprias</span> <span class="w" id="l1w3">cerâmicas</span></div>
+        <div class="leg" id="l2"><span class="w" id="l2w0">conheça</span> <span class="w" id="l2w1">a</span> <span class="w" id="l2w2">Casa</span> <span class="w" id="l2w3">da</span></div>
+        <div class="leg" id="l3"><span class="w" id="l3w0">Onça</span> <span class="w" id="l3w1">aqui</span> <span class="w" id="l3w2">em</span> <span class="w" id="l3w3">Bauru</span></div>
+        <div class="leg" id="l4"><span class="w" id="l4w0">assim</span> <span class="w" id="l4w1">que</span> <span class="w" id="l4w2">você</span> <span class="w" id="l4w3">chega</span></div>
+        <div class="leg" id="l5"><span class="w" id="l5w0">lá</span></div>
+        <div class="leg" id="l6"><span class="w" id="l6w0">você</span> <span class="w" id="l6w1">já</span> <span class="w" id="l6w2">fica</span> <span class="w" id="l6w3">encantada</span></div>
+        <div class="leg" id="l7"><span class="w" id="l7w0">com</span> <span class="w" id="l7w1">o</span> <span class="w" id="l7w2">espaço</span></div>
+        <div class="leg" id="l8"><span class="w" id="l8w0">tem</span> <span class="w" id="l8w1">artes</span> <span class="w" id="l8w2">para</span> <span class="w" id="l8w3">todos</span></div>
+        <div class="leg" id="l9"><span class="w" id="l9w0">os</span> <span class="w" id="l9w1">cantos</span></div>
+        <div class="leg" id="l10"><span class="w" id="l10w0">é</span> <span class="w" id="l10w1">um</span> <span class="w" id="l10w2">lugar</span> <span class="w" id="l10w3">muito</span></div>
+        <div class="leg" id="l11"><span class="w" id="l11w0">lindo</span> <span class="w" id="l11w1">e</span> <span class="w" id="l11w2">super aconchegante</span></div>
+        <div class="leg" id="l12"><span class="w" id="l12w0">você</span> <span class="w" id="l12w1">começa</span> <span class="w" id="l12w2">escolhendo</span> <span class="w" id="l12w3">as</span></div>
+        <div class="leg" id="l13"><span class="w" id="l13w0">suas</span> <span class="w" id="l13w1">peças</span></div>
+        <div class="leg" id="l14"><span class="w" id="l14w0">e</span> <span class="w" id="l14w1">tem</span> <span class="w" id="l14w2">caneca</span></div>
+        <div class="leg" id="l15"><span class="w" id="l15w0">boleira</span></div>
+        <div class="leg" id="l16"><span class="w" id="l16w0">pratos</span></div>
+        <div class="leg" id="l17"><span class="w" id="l17w0">tem</span> <span class="w" id="l17w1">muito</span> <span class="w" id="l17w2">material</span> <span class="w" id="l17w3">lindo</span></div>
+        <div class="leg" id="l18"><span class="w" id="l18w0">eu</span> <span class="w" id="l18w1">escolhi</span> <span class="w" id="l18w2">uma</span> <span class="w" id="l18w3">caneca</span></div>
+        <div class="leg" id="l19"><span class="w" id="l19w0">claro</span></div>
+        <div class="leg" id="l20"><span class="w" id="l20w0">as</span> <span class="w" id="l20w1">meninas</span> <span class="w" id="l20w2">explicam</span> <span class="w" id="l20w3">todo</span></div>
+        <div class="leg" id="l21"><span class="w" id="l21w0">passo</span> <span class="w" id="l21w1">a</span> <span class="w" id="l21w2">passo</span> <span class="w" id="l21w3">para</span></div>
+        <div class="leg" id="l22"><span class="w" id="l22w0">você</span> <span class="w" id="l22w1">poder</span> <span class="w" id="l22w2">pintar</span> <span class="w" id="l22w3">sua</span></div>
+        <div class="leg" id="l23"><span class="w" id="l23w0">peça</span></div>
+        <div class="leg" id="l24"><span class="w" id="l24w0">tem</span> <span class="w" id="l24w1">um</span> <span class="w" id="l24w2">caderno</span> <span class="w" id="l24w3">de</span></div>
+        <div class="leg" id="l25"><span class="w" id="l25w0">inspiração</span> <span class="w" id="l25w1">que</span> <span class="w" id="l25w2">tem</span> <span class="w" id="l25w3">uma</span></div>
+        <div class="leg" id="l26"><span class="w" id="l26w0">imagem</span> <span class="w" id="l26w1">mais</span> <span class="w" id="l26w2">linda</span> <span class="w" id="l26w3">que</span></div>
+        <div class="leg" id="l27"><span class="w" id="l27w0">a</span> <span class="w" id="l27w1">outra</span></div>
+        <div class="leg" id="l28"><span class="w" id="l28w0">peça</span> <span class="w" id="l28w1">escolhida</span></div>
+        <div class="leg" id="l29"><span class="w" id="l29w0">desenho</span> <span class="w" id="l29w1">escolhido</span></div>
+        <div class="leg" id="l30"><span class="w" id="l30w0">você</span> <span class="w" id="l30w1">começa</span> <span class="w" id="l30w2">a</span> <span class="w" id="l30w3">preparar</span></div>
+        <div class="leg" id="l31"><span class="w" id="l31w0">a</span> <span class="w" id="l31w1">sua</span> <span class="w" id="l31w2">peça</span></div>
+        <div class="leg" id="l32"><span class="w" id="l32w0">você</span> <span class="w" id="l32w1">escolhe</span> <span class="w" id="l32w2">a</span> <span class="w" id="l32w3">tinta</span></div>
+        <div class="leg" id="l33"><span class="w" id="l33w0">o</span> <span class="w" id="l33w1">desenho</span> <span class="w" id="l33w2">que</span> <span class="w" id="l33w3">você</span></div>
+        <div class="leg" id="l34"><span class="w" id="l34w0">quer</span> <span class="w" id="l34w1">fazer</span></div>
+        <div class="leg" id="l35"><span class="w" id="l35w0">primeiro</span> <span class="w" id="l35w1">você</span> <span class="w" id="l35w2">faz</span> <span class="w" id="l35w3">um</span></div>
+        <div class="leg" id="l36"><span class="w" id="l36w0">rabisco</span> <span class="w" id="l36w1">com</span> <span class="w" id="l36w2">o</span> <span class="w" id="l36w3">lápis</span></div>
+        <div class="leg" id="l37"><span class="w" id="l37w0">escolhe</span> <span class="w" id="l37w1">a</span> <span class="w" id="l37w2">tinta</span> <span class="w" id="l37w3">que</span></div>
+        <div class="leg" id="l38"><span class="w" id="l38w0">você</span> <span class="w" id="l38w1">quer</span> <span class="w" id="l38w2">pintar</span> <span class="w" id="l38w3">e</span></div>
+        <div class="leg" id="l39"><span class="w" id="l39w0">é</span> <span class="w" id="l39w1">claro</span> <span class="w" id="l39w2">que</span> <span class="w" id="l39w3">tudo</span></div>
+        <div class="leg" id="l40"><span class="w" id="l40w0">fica</span> <span class="w" id="l40w1">muito</span> <span class="w" id="l40w2">melhor</span> <span class="w" id="l40w3">com</span></div>
+        <div class="leg" id="l41"><span class="w" id="l41w0">uma</span> <span class="w" id="l41w1">boa</span> <span class="w" id="l41w2">companhia</span></div>
+        <div class="leg" id="l42"><span class="w" id="l42w0">e</span> <span class="w" id="l42w1">esse</span> <span class="w" id="l42w2">foi</span> <span class="w" id="l42w3">o</span></div>
+        <div class="leg" id="l43"><span class="w" id="l43w0">resultado</span> <span class="w" id="l43w1">da</span> <span class="w" id="l43w2">minha</span> <span class="w" id="l43w3">peça</span></div>
+        <div class="leg" id="l44"><span class="w" id="l44w0">ela</span> <span class="w" id="l44w1">vai</span> <span class="w" id="l44w2">para</span> <span class="w" id="l44w3">queima</span></div>
+        <div class="leg" id="l45"><span class="w" id="l45w0">e</span> <span class="w" id="l45w1">daqui</span> <span class="w" id="l45w2">15</span> <span class="w" id="l45w3">dias</span></div>
+        <div class="leg" id="l46"><span class="w" id="l46w0">a</span> <span class="w" id="l46w1">gente</span> <span class="w" id="l46w2">volta</span> <span class="w" id="l46w3">para</span></div>
+        <div class="leg" id="l47"><span class="w" id="l47w0">buscar</span> <span class="w" id="l47w1">ela</span> <span class="w" id="l47w2">e</span> <span class="w" id="l47w3">vê</span></div>
+        <div class="leg" id="l48"><span class="w" id="l48w0">o</span> <span class="w" id="l48w1">resultado</span> <span class="w" id="l48w2">final</span></div>
+        <div class="leg" id="l49"><span class="w" id="l49w0">eu</span> <span class="w" id="l49w1">amei</span> <span class="w" id="l49w2">a</span> <span class="w" id="l49w3">experiência</span></div>
+        <div class="leg" id="l50"><span class="w" id="l50w0">foi</span> <span class="w" id="l50w1">incrível</span></div>
+      </div>
+
+      <div id="flashes" class="clip" data-start="0" data-duration="60.4" data-track-index="5" data-track-kind="graphics">
+        <div id="flash"></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // título manuscrito: "escreve" da esquerda pra direita, leve balanço, sai rápido
+      function escreve(sel, ini, fim) {
+        tl.set(sel, { opacity: 1 }, ini);
+        tl.fromTo(sel, { clipPath: "inset(0% 100% 0% 0%)", rotation: -6, scale: .92 },
+                       { clipPath: "inset(0% 0% 0% 0%)", rotation: -3, scale: 1, duration: .45, ease: "power2.out" }, ini);
+        tl.to(sel, { opacity: 0, scale: 1.08, duration: .2, ease: "power2.in" }, fim - .22);
+      }
+      escreve("#t1", 1.95, 3.95);
+      escreve("#t2", 4.4, 6.25);
+      escreve("#t3", 8.6, 10.35);
+      escreve("#t4", 13.85, 15.4);
+      escreve("#t6", 25.8, 28.95);
+      escreve("#t8", 41.6, 42.95);
+      escreve("#t9", 47.9, 48.85);
+      escreve("#t10", 49.8, 51.25);
+      escreve("#t11", 52.9, 53.95);
+
+      // papel 1: itens aparecem na fala
+      tl.fromTo("#p1titulo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .35, ease: "power2.out" }, 18.5);
+      [["#i1", 18.7], ["#i2", 19.4], ["#i3", 20.0]].forEach(([s, t]) =>
+        tl.fromTo(s, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .3, ease: "back.out(2)" }, t));
+      // papel 2: título entra junto
+      tl.fromTo("#p2titulo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .35, ease: "power2.out" }, 29.2);
+
+      // legendas
+      tl.set("#l0", {opacity: 1}, 0.03); tl.set("#l0", {opacity: 0}, 1.38);
+      tl.fromTo("#l0w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 0.03); tl.to("#l0w0", {color: "#fff4e6", duration: .15}, 0.38);
+      tl.fromTo("#l0w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 0.18); tl.to("#l0w1", {color: "#fff4e6", duration: .15}, 0.53);
+      tl.fromTo("#l0w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 0.86); tl.to("#l0w2", {color: "#fff4e6", duration: .15}, 1.21);
+      tl.fromTo("#l0w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 1.01); tl.to("#l0w3", {color: "#fff4e6", duration: .15}, 1.3599999999999999);
+      tl.set("#l1", {opacity: 1}, 1.38); tl.set("#l1", {opacity: 0}, 4.01);
+      tl.fromTo("#l1w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 1.38); tl.to("#l1w0", {color: "#fff4e6", duration: .15}, 1.73);
+      tl.fromTo("#l1w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 1.86); tl.to("#l1w1", {color: "#fff4e6", duration: .15}, 2.21);
+      tl.fromTo("#l1w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 2.21); tl.to("#l1w2", {color: "#fff4e6", duration: .15}, 2.56);
+      tl.fromTo("#l1w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 2.95); tl.to("#l1w3", {color: "#fff4e6", duration: .15}, 3.3000000000000003);
+      tl.set("#l2", {opacity: 1}, 4.01); tl.set("#l2", {opacity: 0}, 4.86);
+      tl.fromTo("#l2w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 4.01); tl.to("#l2w0", {color: "#fff4e6", duration: .15}, 4.359999999999999);
+      tl.fromTo("#l2w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 4.47); tl.to("#l2w1", {color: "#fff4e6", duration: .15}, 4.819999999999999);
+      tl.fromTo("#l2w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 4.47); tl.to("#l2w2", {color: "#fff4e6", duration: .15}, 4.819999999999999);
+      tl.fromTo("#l2w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 4.71); tl.to("#l2w3", {color: "#fff4e6", duration: .15}, 5.06);
+      tl.set("#l3", {opacity: 1}, 4.86); tl.set("#l3", {opacity: 0}, 6.3);
+      tl.fromTo("#l3w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 4.86); tl.to("#l3w0", {color: "#fff4e6", duration: .15}, 5.21);
+      tl.fromTo("#l3w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 5.22); tl.to("#l3w1", {color: "#fff4e6", duration: .15}, 5.569999999999999);
+      tl.fromTo("#l3w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 5.58); tl.to("#l3w2", {color: "#fff4e6", duration: .15}, 5.93);
+      tl.fromTo("#l3w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 5.8); tl.to("#l3w3", {color: "#fff4e6", duration: .15}, 6.1499999999999995);
+      tl.set("#l4", {opacity: 1}, 6.3); tl.set("#l4", {opacity: 0}, 7.64);
+      tl.fromTo("#l4w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 6.3); tl.to("#l4w0", {color: "#fff4e6", duration: .15}, 6.6499999999999995);
+      tl.fromTo("#l4w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 6.67); tl.to("#l4w1", {color: "#fff4e6", duration: .15}, 7.02);
+      tl.fromTo("#l4w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 6.96); tl.to("#l4w2", {color: "#fff4e6", duration: .15}, 7.31);
+      tl.fromTo("#l4w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 7.19); tl.to("#l4w3", {color: "#fff4e6", duration: .15}, 7.54);
+      tl.set("#l5", {opacity: 1}, 7.64); tl.set("#l5", {opacity: 0}, 7.93);
+      tl.fromTo("#l5w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 7.64); tl.to("#l5w0", {color: "#fff4e6", duration: .15}, 7.989999999999999);
+      tl.set("#l6", {opacity: 1}, 7.93); tl.set("#l6", {opacity: 0}, 9.41);
+      tl.fromTo("#l6w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 7.93); tl.to("#l6w0", {color: "#fff4e6", duration: .15}, 8.28);
+      tl.fromTo("#l6w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 8.29); tl.to("#l6w1", {color: "#fff4e6", duration: .15}, 8.639999999999999);
+      tl.fromTo("#l6w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 8.39); tl.to("#l6w2", {color: "#fff4e6", duration: .15}, 8.74);
+      tl.fromTo("#l6w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 8.69); tl.to("#l6w3", {color: "#fff4e6", duration: .15}, 9.04);
+      tl.set("#l7", {opacity: 1}, 9.41); tl.set("#l7", {opacity: 0}, 10.38);
+      tl.fromTo("#l7w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 9.41); tl.to("#l7w0", {color: "#fff4e6", duration: .15}, 9.76);
+      tl.fromTo("#l7w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 9.58); tl.to("#l7w1", {color: "#fff4e6", duration: .15}, 9.93);
+      tl.fromTo("#l7w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 9.65); tl.to("#l7w2", {color: "#fff4e6", duration: .15}, 10.0);
+      tl.set("#l8", {opacity: 1}, 10.38); tl.set("#l8", {opacity: 0}, 11.65);
+      tl.fromTo("#l8w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 10.38); tl.to("#l8w0", {color: "#fff4e6", duration: .15}, 10.73);
+      tl.fromTo("#l8w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 10.6); tl.to("#l8w1", {color: "#fff4e6", duration: .15}, 10.95);
+      tl.fromTo("#l8w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 11.04); tl.to("#l8w2", {color: "#fff4e6", duration: .15}, 11.389999999999999);
+      tl.fromTo("#l8w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 11.27); tl.to("#l8w3", {color: "#fff4e6", duration: .15}, 11.62);
+      tl.set("#l9", {opacity: 1}, 11.65); tl.set("#l9", {opacity: 0}, 12.52);
+      tl.fromTo("#l9w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 11.65); tl.to("#l9w0", {color: "#fff4e6", duration: .15}, 12.0);
+      tl.fromTo("#l9w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 11.8); tl.to("#l9w1", {color: "#fff4e6", duration: .15}, 12.15);
+      tl.set("#l10", {opacity: 1}, 12.52); tl.set("#l10", {opacity: 0}, 13.49);
+      tl.fromTo("#l10w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 12.52); tl.to("#l10w0", {color: "#fff4e6", duration: .15}, 12.87);
+      tl.fromTo("#l10w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 12.59); tl.to("#l10w1", {color: "#fff4e6", duration: .15}, 12.94);
+      tl.fromTo("#l10w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 12.74); tl.to("#l10w2", {color: "#fff4e6", duration: .15}, 13.09);
+      tl.fromTo("#l10w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 13.11); tl.to("#l10w3", {color: "#fff4e6", duration: .15}, 13.459999999999999);
+      tl.set("#l11", {opacity: 1}, 13.49); tl.set("#l11", {opacity: 0}, 15.46);
+      tl.fromTo("#l11w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 13.49); tl.to("#l11w0", {color: "#fff4e6", duration: .15}, 13.84);
+      tl.fromTo("#l11w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 13.89); tl.to("#l11w1", {color: "#fff4e6", duration: .15}, 14.24);
+      tl.fromTo("#l11w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 13.92); tl.to("#l11w2", {color: "#fff4e6", duration: .15}, 14.27);
+      tl.set("#l12", {opacity: 1}, 15.46); tl.set("#l12", {opacity: 0}, 17.36);
+      tl.fromTo("#l12w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 15.46); tl.to("#l12w0", {color: "#fff4e6", duration: .15}, 15.81);
+      tl.fromTo("#l12w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 15.99); tl.to("#l12w1", {color: "#fff4e6", duration: .15}, 16.34);
+      tl.fromTo("#l12w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 16.33); tl.to("#l12w2", {color: "#fff4e6", duration: .15}, 16.68);
+      tl.fromTo("#l12w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 17.19); tl.to("#l12w3", {color: "#fff4e6", duration: .15}, 17.540000000000003);
+      tl.set("#l13", {opacity: 1}, 17.36); tl.set("#l13", {opacity: 0}, 18.41);
+      tl.fromTo("#l13w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 17.36); tl.to("#l13w0", {color: "#fff4e6", duration: .15}, 17.71);
+      tl.fromTo("#l13w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 17.71); tl.to("#l13w1", {color: "#fff4e6", duration: .15}, 18.060000000000002);
+      tl.set("#l14", {opacity: 1}, 18.41); tl.set("#l14", {opacity: 0}, 19.41);
+      tl.fromTo("#l14w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 18.41); tl.to("#l14w0", {color: "#fff4e6", duration: .15}, 18.76);
+      tl.fromTo("#l14w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 18.57); tl.to("#l14w1", {color: "#fff4e6", duration: .15}, 18.92);
+      tl.fromTo("#l14w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 18.71); tl.to("#l14w2", {color: "#fff4e6", duration: .15}, 19.060000000000002);
+      tl.set("#l15", {opacity: 1}, 19.41); tl.set("#l15", {opacity: 0}, 19.99);
+      tl.fromTo("#l15w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 19.41); tl.to("#l15w0", {color: "#fff4e6", duration: .15}, 19.76);
+      tl.set("#l16", {opacity: 1}, 19.99); tl.set("#l16", {opacity: 0}, 20.72);
+      tl.fromTo("#l16w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 19.99); tl.to("#l16w0", {color: "#fff4e6", duration: .15}, 20.34);
+      tl.set("#l17", {opacity: 1}, 20.72); tl.set("#l17", {opacity: 0}, 22.4);
+      tl.fromTo("#l17w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 20.72); tl.to("#l17w0", {color: "#fff4e6", duration: .15}, 21.07);
+      tl.fromTo("#l17w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 20.93); tl.to("#l17w1", {color: "#fff4e6", duration: .15}, 21.28);
+      tl.fromTo("#l17w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 21.58); tl.to("#l17w2", {color: "#fff4e6", duration: .15}, 21.93);
+      tl.fromTo("#l17w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 21.83); tl.to("#l17w3", {color: "#fff4e6", duration: .15}, 22.18);
+      tl.set("#l18", {opacity: 1}, 22.4); tl.set("#l18", {opacity: 0}, 23.93);
+      tl.fromTo("#l18w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 22.4); tl.to("#l18w0", {color: "#fff4e6", duration: .15}, 22.75);
+      tl.fromTo("#l18w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 22.58); tl.to("#l18w1", {color: "#fff4e6", duration: .15}, 22.93);
+      tl.fromTo("#l18w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 23.09); tl.to("#l18w2", {color: "#fff4e6", duration: .15}, 23.44);
+      tl.fromTo("#l18w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 23.35); tl.to("#l18w3", {color: "#fff4e6", duration: .15}, 23.700000000000003);
+      tl.set("#l19", {opacity: 1}, 23.93); tl.set("#l19", {opacity: 0}, 24.6);
+      tl.fromTo("#l19w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 23.93); tl.to("#l19w0", {color: "#fff4e6", duration: .15}, 24.28);
+      tl.set("#l20", {opacity: 1}, 24.6); tl.set("#l20", {opacity: 0}, 26.12);
+      tl.fromTo("#l20w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 24.6); tl.to("#l20w0", {color: "#fff4e6", duration: .15}, 24.950000000000003);
+      tl.fromTo("#l20w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 24.74); tl.to("#l20w1", {color: "#fff4e6", duration: .15}, 25.09);
+      tl.fromTo("#l20w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 25.46); tl.to("#l20w2", {color: "#fff4e6", duration: .15}, 25.810000000000002);
+      tl.fromTo("#l20w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 25.83); tl.to("#l20w3", {color: "#fff4e6", duration: .15}, 26.18);
+      tl.set("#l21", {opacity: 1}, 26.12); tl.set("#l21", {opacity: 0}, 27.23);
+      tl.fromTo("#l21w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 26.12); tl.to("#l21w0", {color: "#fff4e6", duration: .15}, 26.470000000000002);
+      tl.fromTo("#l21w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 26.48); tl.to("#l21w1", {color: "#fff4e6", duration: .15}, 26.830000000000002);
+      tl.fromTo("#l21w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 26.59); tl.to("#l21w2", {color: "#fff4e6", duration: .15}, 26.94);
+      tl.fromTo("#l21w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 26.91); tl.to("#l21w3", {color: "#fff4e6", duration: .15}, 27.26);
+      tl.set("#l22", {opacity: 1}, 27.23); tl.set("#l22", {opacity: 0}, 28.55);
+      tl.fromTo("#l22w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 27.23); tl.to("#l22w0", {color: "#fff4e6", duration: .15}, 27.580000000000002);
+      tl.fromTo("#l22w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 27.5); tl.to("#l22w1", {color: "#fff4e6", duration: .15}, 27.85);
+      tl.fromTo("#l22w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 27.85); tl.to("#l22w2", {color: "#fff4e6", duration: .15}, 28.200000000000003);
+      tl.fromTo("#l22w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 28.36); tl.to("#l22w3", {color: "#fff4e6", duration: .15}, 28.71);
+      tl.set("#l23", {opacity: 1}, 28.55); tl.set("#l23", {opacity: 0}, 29.11);
+      tl.fromTo("#l23w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 28.55); tl.to("#l23w0", {color: "#fff4e6", duration: .15}, 28.900000000000002);
+      tl.set("#l24", {opacity: 1}, 29.11); tl.set("#l24", {opacity: 0}, 30.0);
+      tl.fromTo("#l24w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 29.11); tl.to("#l24w0", {color: "#fff4e6", duration: .15}, 29.46);
+      tl.fromTo("#l24w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 29.28); tl.to("#l24w1", {color: "#fff4e6", duration: .15}, 29.630000000000003);
+      tl.fromTo("#l24w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 29.41); tl.to("#l24w2", {color: "#fff4e6", duration: .15}, 29.76);
+      tl.fromTo("#l24w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 29.94); tl.to("#l24w3", {color: "#fff4e6", duration: .15}, 30.290000000000003);
+      tl.set("#l25", {opacity: 1}, 30.0); tl.set("#l25", {opacity: 0}, 31.27);
+      tl.fromTo("#l25w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 30.0); tl.to("#l25w0", {color: "#fff4e6", duration: .15}, 30.35);
+      tl.fromTo("#l25w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 30.67); tl.to("#l25w1", {color: "#fff4e6", duration: .15}, 31.020000000000003);
+      tl.fromTo("#l25w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 30.87); tl.to("#l25w2", {color: "#fff4e6", duration: .15}, 31.220000000000002);
+      tl.fromTo("#l25w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 31.07); tl.to("#l25w3", {color: "#fff4e6", duration: .15}, 31.42);
+      tl.set("#l26", {opacity: 1}, 31.27); tl.set("#l26", {opacity: 0}, 32.48);
+      tl.fromTo("#l26w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 31.27); tl.to("#l26w0", {color: "#fff4e6", duration: .15}, 31.62);
+      tl.fromTo("#l26w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 31.71); tl.to("#l26w1", {color: "#fff4e6", duration: .15}, 32.06);
+      tl.fromTo("#l26w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 31.98); tl.to("#l26w2", {color: "#fff4e6", duration: .15}, 32.33);
+      tl.fromTo("#l26w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 32.28); tl.to("#l26w3", {color: "#fff4e6", duration: .15}, 32.63);
+      tl.set("#l27", {opacity: 1}, 32.48); tl.set("#l27", {opacity: 0}, 33.2);
+      tl.fromTo("#l27w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 32.48); tl.to("#l27w0", {color: "#fff4e6", duration: .15}, 32.83);
+      tl.fromTo("#l27w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 32.52); tl.to("#l27w1", {color: "#fff4e6", duration: .15}, 32.870000000000005);
+      tl.set("#l28", {opacity: 1}, 33.2); tl.set("#l28", {opacity: 0}, 34.25);
+      tl.fromTo("#l28w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 33.2); tl.to("#l28w0", {color: "#fff4e6", duration: .15}, 33.550000000000004);
+      tl.fromTo("#l28w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 33.48); tl.to("#l28w1", {color: "#fff4e6", duration: .15}, 33.83);
+      tl.set("#l29", {opacity: 1}, 34.25); tl.set("#l29", {opacity: 0}, 35.58);
+      tl.fromTo("#l29w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 34.25); tl.to("#l29w0", {color: "#fff4e6", duration: .15}, 34.6);
+      tl.fromTo("#l29w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 34.74); tl.to("#l29w1", {color: "#fff4e6", duration: .15}, 35.09);
+      tl.set("#l30", {opacity: 1}, 35.58); tl.set("#l30", {opacity: 0}, 36.95);
+      tl.fromTo("#l30w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 35.58); tl.to("#l30w0", {color: "#fff4e6", duration: .15}, 35.93);
+      tl.fromTo("#l30w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 35.86); tl.to("#l30w1", {color: "#fff4e6", duration: .15}, 36.21);
+      tl.fromTo("#l30w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 36.31); tl.to("#l30w2", {color: "#fff4e6", duration: .15}, 36.660000000000004);
+      tl.fromTo("#l30w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 36.35); tl.to("#l30w3", {color: "#fff4e6", duration: .15}, 36.7);
+      tl.set("#l31", {opacity: 1}, 36.95); tl.set("#l31", {opacity: 0}, 37.76);
+      tl.fromTo("#l31w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 36.95); tl.to("#l31w0", {color: "#fff4e6", duration: .15}, 37.300000000000004);
+      tl.fromTo("#l31w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 36.98); tl.to("#l31w1", {color: "#fff4e6", duration: .15}, 37.33);
+      tl.fromTo("#l31w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 37.19); tl.to("#l31w2", {color: "#fff4e6", duration: .15}, 37.54);
+      tl.set("#l32", {opacity: 1}, 37.76); tl.set("#l32", {opacity: 0}, 38.86);
+      tl.fromTo("#l32w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 37.76); tl.to("#l32w0", {color: "#fff4e6", duration: .15}, 38.11);
+      tl.fromTo("#l32w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 38.0); tl.to("#l32w1", {color: "#fff4e6", duration: .15}, 38.35);
+      tl.fromTo("#l32w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 38.4); tl.to("#l32w2", {color: "#fff4e6", duration: .15}, 38.75);
+      tl.fromTo("#l32w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 38.46); tl.to("#l32w3", {color: "#fff4e6", duration: .15}, 38.81);
+      tl.set("#l33", {opacity: 1}, 38.86); tl.set("#l33", {opacity: 0}, 39.75);
+      tl.fromTo("#l33w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 38.86); tl.to("#l33w0", {color: "#fff4e6", duration: .15}, 39.21);
+      tl.fromTo("#l33w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 38.92); tl.to("#l33w1", {color: "#fff4e6", duration: .15}, 39.27);
+      tl.fromTo("#l33w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 39.32); tl.to("#l33w2", {color: "#fff4e6", duration: .15}, 39.67);
+      tl.fromTo("#l33w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 39.5); tl.to("#l33w3", {color: "#fff4e6", duration: .15}, 39.85);
+      tl.set("#l34", {opacity: 1}, 39.75); tl.set("#l34", {opacity: 0}, 40.52);
+      tl.fromTo("#l34w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 39.75); tl.to("#l34w0", {color: "#fff4e6", duration: .15}, 40.1);
+      tl.fromTo("#l34w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 39.98); tl.to("#l34w1", {color: "#fff4e6", duration: .15}, 40.33);
+      tl.set("#l35", {opacity: 1}, 40.52); tl.set("#l35", {opacity: 0}, 41.66);
+      tl.fromTo("#l35w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 40.52); tl.to("#l35w0", {color: "#fff4e6", duration: .15}, 40.870000000000005);
+      tl.fromTo("#l35w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 41.06); tl.to("#l35w1", {color: "#fff4e6", duration: .15}, 41.410000000000004);
+      tl.fromTo("#l35w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 41.38); tl.to("#l35w2", {color: "#fff4e6", duration: .15}, 41.730000000000004);
+      tl.fromTo("#l35w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 41.53); tl.to("#l35w3", {color: "#fff4e6", duration: .15}, 41.88);
+      tl.set("#l36", {opacity: 1}, 41.66); tl.set("#l36", {opacity: 0}, 43.0);
+      tl.fromTo("#l36w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 41.66); tl.to("#l36w0", {color: "#fff4e6", duration: .15}, 42.01);
+      tl.fromTo("#l36w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 42.13); tl.to("#l36w1", {color: "#fff4e6", duration: .15}, 42.480000000000004);
+      tl.fromTo("#l36w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 42.33); tl.to("#l36w2", {color: "#fff4e6", duration: .15}, 42.68);
+      tl.fromTo("#l36w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 42.39); tl.to("#l36w3", {color: "#fff4e6", duration: .15}, 42.74);
+      tl.set("#l37", {opacity: 1}, 43.0); tl.set("#l37", {opacity: 0}, 44.39);
+      tl.fromTo("#l37w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 43.0); tl.to("#l37w0", {color: "#fff4e6", duration: .15}, 43.35);
+      tl.fromTo("#l37w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 43.6); tl.to("#l37w1", {color: "#fff4e6", duration: .15}, 43.95);
+      tl.fromTo("#l37w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 43.69); tl.to("#l37w2", {color: "#fff4e6", duration: .15}, 44.04);
+      tl.fromTo("#l37w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 44.13); tl.to("#l37w3", {color: "#fff4e6", duration: .15}, 44.480000000000004);
+      tl.set("#l38", {opacity: 1}, 44.39); tl.set("#l38", {opacity: 0}, 45.77);
+      tl.fromTo("#l38w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 44.39); tl.to("#l38w0", {color: "#fff4e6", duration: .15}, 44.74);
+      tl.fromTo("#l38w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 44.74); tl.to("#l38w1", {color: "#fff4e6", duration: .15}, 45.09);
+      tl.fromTo("#l38w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 45.09); tl.to("#l38w2", {color: "#fff4e6", duration: .15}, 45.440000000000005);
+      tl.fromTo("#l38w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 45.68); tl.to("#l38w3", {color: "#fff4e6", duration: .15}, 46.03);
+      tl.set("#l39", {opacity: 1}, 45.77); tl.set("#l39", {opacity: 0}, 46.8);
+      tl.fromTo("#l39w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 45.77); tl.to("#l39w0", {color: "#fff4e6", duration: .15}, 46.120000000000005);
+      tl.fromTo("#l39w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 45.9); tl.to("#l39w1", {color: "#fff4e6", duration: .15}, 46.25);
+      tl.fromTo("#l39w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 46.36); tl.to("#l39w2", {color: "#fff4e6", duration: .15}, 46.71);
+      tl.fromTo("#l39w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 46.54); tl.to("#l39w3", {color: "#fff4e6", duration: .15}, 46.89);
+      tl.set("#l40", {opacity: 1}, 46.8); tl.set("#l40", {opacity: 0}, 47.93);
+      tl.fromTo("#l40w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 46.8); tl.to("#l40w0", {color: "#fff4e6", duration: .15}, 47.15);
+      tl.fromTo("#l40w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 47.06); tl.to("#l40w1", {color: "#fff4e6", duration: .15}, 47.410000000000004);
+      tl.fromTo("#l40w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 47.36); tl.to("#l40w2", {color: "#fff4e6", duration: .15}, 47.71);
+      tl.fromTo("#l40w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 47.76); tl.to("#l40w3", {color: "#fff4e6", duration: .15}, 48.11);
+      tl.set("#l41", {opacity: 1}, 47.93); tl.set("#l41", {opacity: 0}, 49.0);
+      tl.fromTo("#l41w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 47.93); tl.to("#l41w0", {color: "#fff4e6", duration: .15}, 48.28);
+      tl.fromTo("#l41w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 48.1); tl.to("#l41w1", {color: "#fff4e6", duration: .15}, 48.45);
+      tl.fromTo("#l41w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 48.27); tl.to("#l41w2", {color: "#fff4e6", duration: .15}, 48.620000000000005);
+      tl.set("#l42", {opacity: 1}, 49.0); tl.set("#l42", {opacity: 0}, 49.86);
+      tl.fromTo("#l42w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 49.0); tl.to("#l42w0", {color: "#fff4e6", duration: .15}, 49.35);
+      tl.fromTo("#l42w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 49.07); tl.to("#l42w1", {color: "#fff4e6", duration: .15}, 49.42);
+      tl.fromTo("#l42w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 49.36); tl.to("#l42w2", {color: "#fff4e6", duration: .15}, 49.71);
+      tl.fromTo("#l42w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 49.57); tl.to("#l42w3", {color: "#fff4e6", duration: .15}, 49.92);
+      tl.set("#l43", {opacity: 1}, 49.86); tl.set("#l43", {opacity: 0}, 51.31);
+      tl.fromTo("#l43w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 49.86); tl.to("#l43w0", {color: "#fff4e6", duration: .15}, 50.21);
+      tl.fromTo("#l43w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 50.29); tl.to("#l43w1", {color: "#fff4e6", duration: .15}, 50.64);
+      tl.fromTo("#l43w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 50.43); tl.to("#l43w2", {color: "#fff4e6", duration: .15}, 50.78);
+      tl.fromTo("#l43w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 50.78); tl.to("#l43w3", {color: "#fff4e6", duration: .15}, 51.13);
+      tl.set("#l44", {opacity: 1}, 51.31); tl.set("#l44", {opacity: 0}, 52.62);
+      tl.fromTo("#l44w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 51.31); tl.to("#l44w0", {color: "#fff4e6", duration: .15}, 51.660000000000004);
+      tl.fromTo("#l44w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 51.63); tl.to("#l44w1", {color: "#fff4e6", duration: .15}, 51.980000000000004);
+      tl.fromTo("#l44w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 51.9); tl.to("#l44w2", {color: "#fff4e6", duration: .15}, 52.25);
+      tl.fromTo("#l44w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 52.11); tl.to("#l44w3", {color: "#fff4e6", duration: .15}, 52.46);
+      tl.set("#l45", {opacity: 1}, 52.62); tl.set("#l45", {opacity: 0}, 53.96);
+      tl.fromTo("#l45w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 52.62); tl.to("#l45w0", {color: "#fff4e6", duration: .15}, 52.97);
+      tl.fromTo("#l45w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 52.77); tl.to("#l45w1", {color: "#fff4e6", duration: .15}, 53.120000000000005);
+      tl.fromTo("#l45w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 53.13); tl.to("#l45w2", {color: "#fff4e6", duration: .15}, 53.480000000000004);
+      tl.fromTo("#l45w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 53.66); tl.to("#l45w3", {color: "#fff4e6", duration: .15}, 54.01);
+      tl.set("#l46", {opacity: 1}, 53.96); tl.set("#l46", {opacity: 0}, 54.96);
+      tl.fromTo("#l46w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 53.96); tl.to("#l46w0", {color: "#fff4e6", duration: .15}, 54.31);
+      tl.fromTo("#l46w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 54.02); tl.to("#l46w1", {color: "#fff4e6", duration: .15}, 54.370000000000005);
+      tl.fromTo("#l46w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 54.41); tl.to("#l46w2", {color: "#fff4e6", duration: .15}, 54.76);
+      tl.fromTo("#l46w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 54.76); tl.to("#l46w3", {color: "#fff4e6", duration: .15}, 55.11);
+      tl.set("#l47", {opacity: 1}, 54.96); tl.set("#l47", {opacity: 0}, 55.74);
+      tl.fromTo("#l47w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 54.96); tl.to("#l47w0", {color: "#fff4e6", duration: .15}, 55.31);
+      tl.fromTo("#l47w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 55.38); tl.to("#l47w1", {color: "#fff4e6", duration: .15}, 55.730000000000004);
+      tl.fromTo("#l47w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 55.57); tl.to("#l47w2", {color: "#fff4e6", duration: .15}, 55.92);
+      tl.fromTo("#l47w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 55.58); tl.to("#l47w3", {color: "#fff4e6", duration: .15}, 55.93);
+      tl.set("#l48", {opacity: 1}, 55.74); tl.set("#l48", {opacity: 0}, 56.83);
+      tl.fromTo("#l48w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 55.74); tl.to("#l48w0", {color: "#fff4e6", duration: .15}, 56.09);
+      tl.fromTo("#l48w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 55.86); tl.to("#l48w1", {color: "#fff4e6", duration: .15}, 56.21);
+      tl.fromTo("#l48w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 56.31); tl.to("#l48w2", {color: "#fff4e6", duration: .15}, 56.660000000000004);
+      tl.set("#l49", {opacity: 1}, 56.83); tl.set("#l49", {opacity: 0}, 58.39);
+      tl.fromTo("#l49w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 56.83); tl.to("#l49w0", {color: "#fff4e6", duration: .15}, 57.18);
+      tl.fromTo("#l49w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 56.96); tl.to("#l49w1", {color: "#fff4e6", duration: .15}, 57.31);
+      tl.fromTo("#l49w2", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 57.28); tl.to("#l49w2", {color: "#fff4e6", duration: .15}, 57.63);
+      tl.fromTo("#l49w3", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 57.66); tl.to("#l49w3", {color: "#fff4e6", duration: .15}, 58.01);
+      tl.set("#l50", {opacity: 1}, 58.39); tl.set("#l50", {opacity: 0}, 59.4);
+      tl.fromTo("#l50w0", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 58.39); tl.to("#l50w0", {color: "#fff4e6", duration: .15}, 58.74);
+      tl.fromTo("#l50w1", {opacity: .35, color: "#fff4e6"}, {opacity: 1, color: "#f6b93b", duration: .08}, 58.5); tl.to("#l50w1", {color: "#fff4e6", duration: .15}, 58.85);
+
+      // final
+      tl.fromTo("#final", { opacity: 0 }, { opacity: 1, duration: .01 }, 56.95);
+      tl.fromTo("#final .amei", { clipPath: "inset(0% 100% 0% 0%)", rotation: -6 }, { clipPath: "inset(0% 0% 0% 0%)", rotation: -3, duration: .5, ease: "power2.out" }, 56.95);
+      tl.fromTo("#final .cta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: "back.out(1.7)" }, 57.6);
+      tl.to("#final .cta", { scale: 1.06, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 58.4);
+
+      // flashes de luz nas trocas de bloco
+      tl.set("#flash", {opacity: 0}, 0);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 3.88); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 4.0);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 15.38); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 15.5);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 18.279999999999998); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 18.4);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 22.279999999999998); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 22.4);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 28.98); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 29.1);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 33.080000000000005); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 33.2);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 48.78); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 48.9);
+      tl.to("#flash", {opacity: .85, duration: .12, ease: "power2.in"}, 56.68); tl.to("#flash", {opacity: 0, duration: .28, ease: "power2.out"}, 56.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
