@@ -1,5 +1,12 @@
 {
   "skills": {
+    "ai-video-generation": {
+      "commit": "ca81c95c6d8ec8cf99ba5114a38b89090bcf75f9",
+      "computedHash": "b56dc538acd6d2714f1413784ac302929a042ea3bab494c050b42405a10c86ac",
+      "skillPath": "tools/video/ai-video-generation/SKILL.md",
+      "source": "101-skills/superpowers",
+      "sourceType": "github"
+    },
     "figma": {
       "commit": "f565765f2895a9ae0fca707e359a68fa216fa039",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
